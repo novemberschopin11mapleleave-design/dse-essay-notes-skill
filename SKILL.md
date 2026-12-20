@@ -1,0 +1,165 @@
+---
+name: dse-essay-notes-skill
+description: Turn a user's DSE/HKDSE English essay (clean text, PDF, or black-on-white image) plus per-paragraph, line-by-line replacement-word lists into a complete handwritten-style notes PDF: replacement-word notes with Chinese translations, two pages of Content & Organisation analysis per paragraph, and Sentence Rewriting worksheets with three natural model answers per sentence, all with an optional baked-in watermark. Use when the user asks for 整理笔记, 替换词笔记, 结构分析, 造句工作纸, 段落笔记, or says 像之前 AI in Education 那份一样.
+---
+
+# DSE Essay Notes Skill
+
+Build a complete, print-ready A4 notes pack from the user's own essay and their per-paragraph replacement-word lists. The result must look like the existing *AI in Education* notes: dark paper texture, Caveat / LXGW handwriting fonts, pink highlighter, circled numbers, superscript references and circled page numbers.
+
+## Output structure
+
+One A4 PDF with continuous circled page numbers.
+
+- **Page 01 (optional):** the original QUESTION page (English question + Chinese translation), if the user supplies the question.
+- **For each paragraph, in essay order:**
+  1. **Replacement-word notes** — original paragraph on the left (replaceable phrases highlighted in pink, superscript numbers), Chinese translation below, and **Points to note** in the right column. If the right column overflows, continue on three-column pages.
+  2. **Content & Organisation — exactly 2 pages**
+     - Page 1: structure map — thesis/topic sentence card at the top, structure-flow chips, logic chain, 段旨 (main idea) card on the left, and branches on the right (background / sub-argument(s) / turn / conclusion) with evidence and sentence numbers.
+     - Page 2: comparison table + Key expressions (English + Chinese, two columns) + Writing frames.
+  3. **Sentence Rewriting** — every sentence of the paragraph gets 2 pages:
+     - Practice page: original sentence (highlighted + superscripts), Chinese translation at the **same size** as the sentence, `Rewrite 1` and `Rewrite 2` dotted lines in the **left column only**; right column is the **Points to note** for the replaceable phrases in that sentence.
+     - Model answers page: separate page, heading `Model answers`, **three natural rewrites** of the sentence, pink bullet dots. Do not repeat the practice page.
+- All pages, including page 01 if present, carry the confirmed watermark.
+
+## Step 0 — confirm the watermark first
+
+**Never skip this step.** Before building anything, ask the user:
+
+> 这份笔记要加水印吗？
+> - 使用固定署名：**{default_watermark_name}**（from `config.json`）
+> - 使用其他署名（请用户输入）
+> - 不加水印
+
+For this account the default name is fixed as **ManYan Zhang**, but still ask and wait for confirmation. For other users, always ask; every computer/user may have a different signature.
+
+After the answer, run one of:
+
+```bash
+python scripts/make_watermark.py --name "ManYan Zhang"
+python scripts/make_watermark.py --name "Other Name"
+python scripts/make_watermark.py --none
+```
+
+The script writes `assets/paper_current.jpg`. The template CSS uses `paper_current.jpg` as the page background, so the watermark is **baked into the page background** (not a PDF annotation / editable text / removable layer). The same script also writes `assets/watermark_signature.png` and `assets/watermark_preview.jpg`.
+
+If the user supplies the original question (English + Chinese, or an original PDF page), include it as page 01 using the `question-page` markup in `assets/layout-reference.html`. If no question is supplied, start at page 01 with the first paragraph's notes; do not invent a question.
+
+## Input contract
+
+### A. The essay (source of truth)
+
+- Prefer plain text, then PDF, then a clean black-on-white image. Do **not** rely on highlighter-marked screenshots.
+- The user normally provides paragraphs and the title already separated. Keep their wording, title, paragraph order, capitalisation, punctuation, dashes and quotation marks exactly.
+- Split each paragraph into complete sentences and number them. Keep a sentence's internal punctuation intact (dashes, semicolons, dashes inside quotes).
+
+### B. The replacement list (a pointer, not a transcription)
+
+The user supplies one line per group, grouped by paragraph:
+
+```text
+Paragraph 3
+1. Furthermore
+2. on a broader societal scale
+3. serves as powerful catalyst (原 serves as)
+...
+```
+
+The line may contain voice-input errors, missing words, spelling errors or Chinese glosses. **Use the essay as the authority for wording; use the list to locate what the user wants replaced.** Align each line back into the correct paragraph:
+
+1. Only search inside the paragraph the user named.
+2. Try exact match first; then case/punctuation-insensitive; then inflected forms (`grappling` ↔ `grapple`, `pored over` ↔ `pore over`); then fuzzy match; use the line order and immediate context to break ties.
+3. Honour parenthetical instructions:
+   - `原 ...，转原形` → the note headword is the base form, but the essay highlight uses the original surface form.
+   - `保留 ...` / `不替换` → keep that word in the text; if it has no replacement, still highlight it only if the user clearly asked to note it; do not invent replacements.
+   - `拆` / two groups on one line → split into separate numbered items and report the split.
+   - duplicate headwords (e.g. `celebrity tutors` appearing twice) → create two independent numbered items with the same headword.
+   - ellipsis frameworks (`equate … with`, `lies not in … but in …`, `transforming … into …`) → highlight the full frame and keep the inner items as their own superscripted items.
+4. Each aligned item gets a number 01…N (continuous within that paragraph) and an exact span in the essay. Every line must map to exactly one span; every sentence must keep its sentence number.
+
+If a line cannot be mapped confidently, choose the closest phrase in that paragraph in sequence and note the uncertainty briefly in the final reply (do not block the whole output for it).
+
+## Content rules
+
+### Replacement notes
+
+For each item, write:
+
+- **headword** — normalised English (base form where the user asked for `原形`);
+- **2–3 alternatives** that fit this context and register — not a thesaurus dump; check the sentence around it;
+- **Chinese gloss** — short, natural translation of the meaning in context.
+
+Keep alternatives grammatical in the original sentence where possible. For verbs, prefer base forms; for fixed frames, give matching frames.
+
+### Translations
+
+- Translate the paragraph into natural Simplified Chinese. The Chinese translation sits below the English in the notes page.
+- On **Sentence Rewriting practice pages**, the translation must be the **same font size as the original sentence**.
+- On notes pages, if the paragraph + translation overflows the page height, reduce the translation font slightly (or adjust layout) so nothing is clipped; the essay paragraph must remain complete.
+
+### Sentence Rewriting
+
+- **Every sentence gets a practice page and a model-answers page**; never skip or merge two sentences unless the user explicitly asks.
+- On each answer page write exactly **3 natural rewrites** in the same handwritten font, each followed by nothing else, with pink bullet dots. Do not use numbers if the template shows bullets.
+- The rewrites must read like a strong DSE student wrote them — natural collocations, varied syntax, not mechanical word-by-word synonym swapping or "AI translation" style.
+- Use the target replacements from the notes naturally, but do not force all of them into one sentence.
+
+### Content & Organisation (2 pages per paragraph)
+
+If the user supplied their own paragraph analysis (段旨 / 分论点 / 例子 / 结构), use it as the source of truth. Otherwise analyse the paragraph yourself:
+
+- **Page 1 structure map**
+  - thesis / topic sentence in the top card (for an intro use `THESIS STATEMENT`; for a body paragraph `TOPIC SENTENCE`; for a concession paragraph `CONCESSION`; for a conclusion `THESIS`);
+  - structure-flow chips (4–6 steps), a one-line logic chain;
+  - 段旨 / main-idea card on the left with a short version and a back-reference (e.g. `↩ 回扣 S12`);
+  - 4 branches on the right: background / problem, sub-argument 1, sub-argument 2 / turn, conclusion — each with a tag, title, evidence lines and a Chinese one-line summary; include sentence numbers `(S1–S3)`.
+- **Page 2**
+  - comparison table (3 columns when possible: 对比 / 例子 | 普通情况 | AI, or 2 columns for conclusion paragraphs);
+  - Key expressions — two columns, English + Chinese, bullets, 2–3 headings;
+  - Writing frames — 6–8 sentence templates from the paragraph.
+
+Use the markup in `assets/layout-reference.html` (`thesis-card`, `co-flow`, `sm-wrap`, `sm-branch`, `co-table`, `kw-grid`, `tpl`, etc.) and `assets/notes.css`.
+
+## Visual rules (non-negotiable)
+
+Follow `references/design-system.md` and `assets/notes.css` exactly:
+
+- A4, dark paper texture (`paper_current.jpg`), **Caveat** for English and **LXGW WenKai Light** for Chinese; the watermark signature uses **Great Vibes**.
+- Pink/rose highlighter `#f3aecb` as a soft gradient, not flat yellow.
+- Headers: Caveat `17pt`, pink right title (`Points to note` / `Model answers` / `Structure Map`), hand-drawn rule underneath.
+- Body essay `.en` 9.85pt; notes head `.nh` 9pt with pink highlight; alternatives `.alt` 7.65pt; Chinese `.nzh` 6.8pt; circled note numbers `.num` 5.2mm; circled page number `.pagenum` 9mm bottom-right.
+- Page order, labels and punctuation exactly as in the template. Remove anything not asked for (`What this sentence does`, `Answers may vary`, `of 12`, etc.).
+- Notes columns: use `.col-right` for the first page; when items overflow, use three-column `.ov3` pages. On sentence practice pages, use `.col-right.compact` when the sentence has more than 7 items. Always check the rendered PDF for clipping and adjust splits.
+
+## Workflow
+
+1. **Ask the watermark question** (Step 0) and wait for the answer. Run `scripts/make_watermark.py`.
+2. **Normalise the essay** — extract paragraphs, sentences, title; confirm paragraph numbering.
+3. **Align the replacement list** to exact spans in each paragraph; resolve inflections, keep/split instructions and duplicates.
+4. **Generate replacements + Chinese glosses** for every item.
+5. **Generate Content & Organisation** (2 pages per paragraph) — use the user's analysis if provided, else derive it.
+6. **Generate 3 natural model rewrites for every sentence.**
+7. **Build one HTML file** containing all pages in order, with continuous page numbers. Link `assets/notes.css` and use `assets/layout-reference.html` as the skeleton. Do not include the watermark as HTML text; it comes from `paper_current.jpg`.
+8. **Render** with `python scripts/render_pdf.py notes.html notes.pdf`. Check the PDF visually for clipping, page numbering, labels, fonts.
+9. **QA:**
+   - every replacement-list line mapped exactly once (or explicitly flagged);
+   - every sentence has 2 pages and exactly 3 model rewrites;
+   - no notes/cell is cut off; overflow pages are 3-column;
+   - page numbers are continuous and page 01 is the question page if provided;
+   - watermark present on every page, including page 01;
+   - headings use the right paragraph number (`Paragraph N`), not `Paragraph 1` everywhere.
+10. Deliver the PDF (and the editable HTML source). Keep output filenames descriptive, e.g. `Paragraph1_Intro_Full.pdf`, `AI_in_Education_Full_Notes_5_Paragraphs_WM.pdf`.
+
+## Repository map
+
+- `assets/notes.css` — complete stylesheet (includes content-map, notes, worksheet and watermark styles).
+- `assets/layout-reference.html` — skeleton for question page / notes page / content map / comparison page / worksheet / model answers.
+- `assets/fonts/` — Caveat, LXGW WenKai Light, Great Vibes.
+- `assets/paper.jpg` — clean page background; `assets/paper_current.jpg` — active background (watermark baked in).
+- `scripts/make_watermark.py` — generates the signature and bakes it into `paper_current.jpg`.
+- `scripts/render_pdf.py` — Chrome/Edge headless HTML→PDF.
+- `references/design-system.md` — tokens, typography, component classes.
+- `references/input-format.md` — how to express the replacement list.
+- `references/page-structure.md` — page order and splitting rules.
+- `examples/sample-input.md` — a worked input example.
+- `config.json` — default watermark name (`ManYan Zhang`) and prompt settings.
