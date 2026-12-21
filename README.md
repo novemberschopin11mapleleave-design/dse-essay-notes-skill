@@ -26,18 +26,21 @@ Built for HKDSE English Paper 2 writing notes, but usable for any argumentative 
 
 ## What it produces
 
-Page order is fixed and keeps the same template throughout:
+Page order is fixed and keeps the same template throughout. The right-hand pink header is unified as **`Points to note`** across every page, while left-hand headers carry the page role plus the HKDSE rubric tag (`content · organisation` or `language`):
 
 1. **Page 01 — QUESTION page** (if the original writing question is supplied): English question + Chinese translation.
 2. **For each paragraph, in essay order:**
-   - **Replacement-word notes** — original paragraph on the left (replaceable phrases highlighted, superscript numbers), Chinese translation below, `Points to note` in the right column. If the column overflows, continue on three-column pages.
-   - **Content & Organisation — exactly 2 pages**:
-     - structure map: thesis/topic sentence, structure flow, logic chain, main-idea card + branches with evidence and sentence numbers;
-     - comparison table, Key expressions and Writing frames.
-   - **Sentence Rewriting — 2 pages per sentence**:
-     - practice page: original sentence with highlights, same-size Chinese translation, `Rewrite 1` / `Rewrite 2` dotted lines in the left column; right column is the replacement notes for that sentence;
-     - model answers page: three natural rewrites with pink bullet dots.
-3. Page numbers are continuous circled numbers (`01`, `02`, …).
+   - **Replacement-word notes (`Sample Essay` / `Sample Essay continued`)** — original paragraph on the left (replaceable phrases highlighted, superscript numbers), Chinese translation below, `Points to note` in the right column. Overflow notes continue on three-column `.ov3` pages reading **top-to-bottom per column** (`.ov3-col`).
+   - **Content & Organisation (`Structure Map` / `Structure Map continued` · `content · organisation`) — exactly 2 pages**:
+     - Page 1: thesis/topic/pivot/restated-stance card, single-row structure-flow chips, a **Cohesion** line explaining how linkers glue sentences together, main-idea card + 4 branches with exam takeaways (omits `Paragraph N` prefix since each map directly follows its paragraph);
+     - Page 2: role-specific comparison table (`Prompt Alignment` / `Contrast & Evidence` / `HK Reality vs. AI` / `Risks vs. Solutions` / `Echo & Elevation`), 10–12 cross-topic reusable **Key Expressions** grouped by rhetorical function, **Exam-Safe Writing Frames** (pre-audited for zero dangling participles / loose `that`-clauses), and a concise exam-pitfalls note.
+   - **Sentence Rewriting (`Sentence Rewriting` / `Sentence Rewriting · Model Answers` · `language`) — 2 pages per sentence**:
+     - Practice page: original sentence with highlights, same-size Chinese translation, `Rewrite 1` / `Rewrite 2` (**3 dotted lines each**) in the left column, replacement notes in the right column (`.ws-compact` when ≥ 6 items), plus a full-width **`Sentence Structure · 句法拆解`** card at the bottom (single-row skeleton chips + `Grammar Highlights` + `Rewrite Angles`);
+     - Model answers page: **3 `.ma-card` rewrites**, each with a syntactic route badge (`路线 1/2/3`), pink-bullet rewrite, `句法骨架`, and `改写亮点`.
+3. **End-of-pack Vocabulary Bank (`Vocabulary Bank` / `Vocabulary Bank continued` · `{Topic} · by content`) — 2–3 pages**:
+   - Organized into 6 Content categories (`●` 100% full coverage of the essay's topic collocations + `✦` high-frequency same-topic expansions usable across related writing genres and HKDSE Paper 4 Speaking).
+   - Overly formal written-only expressions carry a `偏书面` tag and a nested lilac micro-box (`↳ Speaking: ...`) with natural spoken equivalents; untagged expressions work naturally for both Writing and Speaking.
+4. Page numbers are continuous circled numbers (`01`, `02`, …).
 
 ## Inputs
 
@@ -91,6 +94,7 @@ Sources: [ProLex benchmark](https://arxiv.org/abs/2401.11356) · [HKEAA Writing 
 5. Pass each through **Gate W**: fidelity, target use, grammar/idiom, register, rhetorical job, genuine rewriting, no inflation, Chinese check.
 6. Keep exactly 3 that pass.
 7. Run an independent reviewer pass using [`references/reviewer-prompt.md`](references/reviewer-prompt.md).
+8. Run `python scripts/qa_lint.py notes.html --spelling us` (or `--spelling uk`) before rendering to enforce **100% US or UK spelling consistency**, block informal/slang expressions and grammar traps, strip any AI/editing meta-comments from student-facing pages, and verify continuous page numbers.
 
 The central test is the **drop-in test**: put the candidate into the complete original sentence and read it aloud. If you need to add/remove words, change the preposition/pattern, or change the part of speech, it is not a replacement — it gets rejected. This is how **form** and **reuse** are protected: alternatives share the target's grammatical frame instead of being loose synonyms.
 
@@ -180,11 +184,13 @@ The look is the *AI in Education* handwritten-notes style. Full stylesheet: [`as
 | English font | **Caveat** (handwritten) |
 | Chinese font | **LXGW WenKai Light** |
 | Signature font | **Great Vibes** |
-| Headings | Caveat `17pt`; right title in pink: `Points to note` / `Model answers` / `Structure Map`, hand-drawn rule below |
+| Headings | Caveat `17pt`; unified pink right title **`Points to note`** on every page; left rubric `<small>` (`content · organisation` / `language · S{M}` / `{Topic} · by content`), hand-drawn rule below |
 | Notes | circled number 5.2 mm · headword 9pt on pink highlight · alternatives 7.65pt · Chinese 6.8pt |
 | Page number | 9 mm pink circle, bottom-right |
-| Overflow notes | 3-column grid (`ov3`) |
-| Dense sentence right column | `compact` mode when a sentence has > 7 items |
+| Overflow notes | 3-column grid (`ov3` + `ov3-col`, reading top-to-bottom per column) |
+| Dense sentence right column | `.ws-compact` mode when a sentence has ≥ 6 items (keeps bottom `.sstruct` card unclipped) |
+| Sentence syntax & model cards | `.sstruct` (single-row skeleton chips + Grammar Highlights + Rewrite Angles) & `.ma-card` (route badge + skeleton + takeaway) |
+| Vocabulary Bank | 6 Content categories (`.vb-cat`), `●` essay core + `✦` expansions, `.w-only` (`偏书面`) + `.spk-box` (`↳ Speaking:`) |
 | Watermark | baked into page background; never an annotation |
 
 ## Repository structure
@@ -240,7 +246,7 @@ dse-essay-notes-skill/
    - your essay text/PDF/image;
    - your replacement list grouped by paragraph;
    - optionally the question and/or your own content analysis.
-4. The agent asks for the watermark name (or none), builds one HTML file, renders it with `scripts/render_pdf.py`, and returns one PDF + the HTML source.
+4. The agent asks for the watermark name (or none), builds the HTML, runs `scripts/qa_lint.py`, renders the PDF with `scripts/render_pdf.py` (with visual QA inspection), and returns the final PDF + editable HTML source.
 
 Example prompt:
 
