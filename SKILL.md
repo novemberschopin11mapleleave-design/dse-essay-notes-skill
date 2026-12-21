@@ -79,6 +79,14 @@ The line may contain voice-input errors, missing words, spelling errors or Chine
 
 If a line cannot be mapped confidently, choose the closest phrase in that paragraph in sequence and note the uncertainty briefly in the final reply (do not block the whole output for it).
 
+### C. Optional reference library (e-books, tutoring notes, exemplars)
+
+If the user provides extra books, tutoring-school notes or exemplar essays, do **not** paste large documents into the prompt. Store them privately (e.g. `reference_library/private/`, git-ignored), extract/chunk them by section, and tag them by source, genre, level and sentence function. Retrieve only relevant excerpts when choosing replacements/frames; treat them as evidence, not truth. Keep copyrighted full texts out of the public repo. See `references/reference-library.md`.
+
+### D. Optional online verification
+
+When unsure about a form, collocation or register, verify with the resources in `references/web-verification.md` (SKELL/COCA/Ludwig/Reverso for collocation examples; LanguageTool for grammar; HKEAA scripts for DSE register). Use QuillBot/DeepL Write only as candidate generators — never as final judges. Send only the shortest phrase/sentence needed to a third-party site, not a whole student essay, and only if the user is comfortable. A grammar checker does not prove collocation or register quality.
+
 ## Content rules
 
 ### Replacement notes
@@ -182,10 +190,13 @@ Follow `references/design-system.md` and `assets/notes.css` exactly:
 - `assets/paper.jpg` — clean page background; `assets/paper_current.jpg` — active background (watermark baked in).
 - `scripts/make_watermark.py` — generates the signature and bakes it into `paper_current.jpg`.
 - `scripts/render_pdf.py` — Chrome/Edge headless HTML→PDF.
+- `scripts/check_grammar.py` — optional LanguageTool check for short sentences.
 - `references/design-system.md` — tokens, typography, component classes.
 - `references/input-format.md` — how to express the replacement list.
 - `references/page-structure.md` — page order and splitting rules.
 - `references/quality-gates.md` — mandatory Gate R (replacements) and Gate W (sentence rewrites), with worked examples.
 - `references/reviewer-prompt.md` — independent reviewer / sub-agent prompt for the QA pass.
+- `references/reference-library.md` — how to ingest and retrieve e-books/tutor notes safely.
+- `references/web-verification.md` — online corpora, dictionaries, grammar and paraphrase tools, with usage limits.
 - `examples/sample-input.md` — a worked input example.
 - `config.json` — default watermark name (`ManYan Zhang`) and prompt settings.

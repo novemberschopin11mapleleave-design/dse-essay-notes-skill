@@ -94,6 +94,29 @@ The central test is the **drop-in test**: put the candidate into the complete or
 
 Full rules, tables and worked examples: [`references/quality-gates.md`](references/quality-gates.md).
 
+## Using your own e-books / tutoring notes
+
+Extra reference material can improve the notes — but as a **local, searchable reference library**, not as model fine-tuning. Store it privately (e.g. `reference_library/private/`, git-ignored; it is excluded from this repo), extract the text, chunk it by section and tag entries by source, level and sentence function. The skill then retrieves only the relevant excerpts when choosing alternatives or writing frames.
+
+- Good additions: HKEAA sample scripts, DSE-level model essays/writing guides, learner dictionaries, collocation/corpus material, your own marked essays, and tutoring notes you can verify.
+- Do not trust tutor notes automatically: Cross-check them through the same quality gates as generated candidates.
+- Do not commit full copyrighted e-books or tutoring notes to this public repo. Keep originals local; only distilled rules and short permitted examples belong in the public skill.
+- A C2 academic book may not match DSE register. The target is still "wide and appropriate".
+
+Details and a recommended extraction/retrieval workflow: [`references/reference-library.md`](references/reference-library.md).
+
+## Optional online verification
+
+For an uncertain phrase or sentence, the skill can consult online resources as **evidence**, not as final judges:
+
+- **Grammar:** LanguageTool (free API; `scripts/check_grammar.py`), Grammarly.
+- **Collocation/context:** SKELL, COCA/English-Corpora, Ludwig, Reverso Context, SentenceStack.
+- **Dictionary patterns:** Cambridge, Oxford Learner's, Longman LDOCE, OzDic.
+- **Paraphrase candidates only:** QuillBot, DeepL Write — never final judges; they do not know the source meaning or DSE standards.
+- **DSE register:** HKEAA sample papers and writing level descriptors.
+
+Privacy: send only the short phrase/sentence being checked to third-party sites, never a whole student essay, and only if the user is comfortable. Details, links and verification steps: [`references/web-verification.md`](references/web-verification.md).
+
 ## Watermark — always confirmed first
 
 Before generating anything, the skill asks:
@@ -171,10 +194,13 @@ dse-essay-notes-skill/
 │   ├── input-format.md
 │   ├── page-structure.md
 │   ├── quality-gates.md
-│   └── reviewer-prompt.md
+│   ├── reviewer-prompt.md
+│   ├── reference-library.md
+│   └── web-verification.md
 ├── scripts/
 │   ├── make_watermark.py
-│   └── render_pdf.py
+│   ├── render_pdf.py
+│   └── check_grammar.py
 └── examples/
     └── sample-input.md
 ```
