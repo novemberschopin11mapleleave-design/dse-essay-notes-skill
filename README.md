@@ -74,6 +74,26 @@ The list does **not** need to be clean. Voice-input errors, spelling slips and m
 - your own Chinese translation;
 - your own Content & Organisation analysis (段旨 / 分论点 / 例子 / 结构) — otherwise it is generated automatically.
 
+## Quality gates — how replacements and rewrites are checked
+
+The skill does **not** generate the final two or three replacements in one shot. It over-generates candidates and filters them, because LLM synonym generation is unreliable: in the ProLex benchmark, only **39%** of GPT-4's candidate substitutes were accepted by expert annotators (51% rejected, 10% uncertain). ProLex judges meaning preservation, common collocations, grammatical correctness and proficiency level. The HKEAA DSE Writing Level 5 descriptors add the DSE requirement: vocabulary must be **wide and appropriate**, and register/tone/style must fit the text type.
+
+Sources: [ProLex benchmark](https://arxiv.org/abs/2401.11356) · [HKEAA Writing Level Descriptors](https://www.hkeaa.edu.hk/DocLibrary/HKDSE/Subject_Information/eng_lang/LevelDescriptors-ENG-Writing.pdf). The gate also borrows practical checks from the [avoid-ai-writing](https://github.com/practicalswan/agent-skills/blob/main/avoid-ai-writing/SKILL.md) and [humanize-writing](https://github.com/XGENT-ai/skills/blob/main/skills/humanize-writing/SKILL.md) skills.
+
+**How it works:**
+
+1. Generate 4–6 replacement candidates per item.
+2. Pass each candidate through **Gate R**: meaning, form/frame, collocation, register/DSE tone, level/utility, drop-in/read-aloud, set quality.
+3. Keep only 2–3 that pass every gate; if fewer pass, generate more. Never pad with a bad synonym.
+4. Generate 4–5 rewrite candidates per sentence.
+5. Pass each through **Gate W**: fidelity, target use, grammar/idiom, register, rhetorical job, genuine rewriting, no inflation, Chinese check.
+6. Keep exactly 3 that pass.
+7. Run an independent reviewer pass using [`references/reviewer-prompt.md`](references/reviewer-prompt.md).
+
+The central test is the **drop-in test**: put the candidate into the complete original sentence and read it aloud. If you need to add/remove words, change the preposition/pattern, or change the part of speech, it is not a replacement — it gets rejected. This is how **form** and **reuse** are protected: alternatives share the target's grammatical frame instead of being loose synonyms.
+
+Full rules, tables and worked examples: [`references/quality-gates.md`](references/quality-gates.md).
+
 ## Watermark — always confirmed first
 
 Before generating anything, the skill asks:
@@ -144,11 +164,14 @@ dse-essay-notes-skill/
 │   └── fonts/
 │       ├── Caveat.ttf
 │       ├── LXGWWenKai-Light.ttf
-│       └── GreatVibes-Regular.ttf
+│       ├── GreatVibes-Regular.ttf
+│       └── OFL-*.txt
 ├── references/
 │   ├── design-system.md
 │   ├── input-format.md
-│   └── page-structure.md
+│   ├── page-structure.md
+│   ├── quality-gates.md
+│   └── reviewer-prompt.md
 ├── scripts/
 │   ├── make_watermark.py
 │   └── render_pdf.py

@@ -91,6 +91,13 @@ For each item, write:
 
 Keep alternatives grammatical in the original sentence where possible. For verbs, prefer base forms; for fixed frames, give matching frames.
 
+**Quality gate R is mandatory** (full rules: `references/quality-gates.md`):
+
+- Do **not** generate the final 2–3 straight away. Generate **4–6 candidates** per item, then filter.
+- Test each candidate inside the **complete original sentence**. Keep only candidates that pass **meaning, form/frame, collocation, register/DSE tone, level/utility, drop-in/read-aloud, set quality**. If fewer than 2 pass, generate more; **never pad with a failing synonym**.
+- Form-lock: the alternative must match the headword's grammatical category, transitivity, preposition/complement, determiners, number, active/passive frame and base-vs-inflected convention. A different part of speech or pattern is a rejection, not a "rewrite".
+- If the user supplied replacements, audit them through the same gates; do not pass them by default.
+
 ### Translations
 
 - Translate the paragraph into natural Simplified Chinese. The Chinese translation sits below the English in the notes page.
@@ -101,8 +108,11 @@ Keep alternatives grammatical in the original sentence where possible. For verbs
 
 - **Every sentence gets a practice page and a model-answers page**; never skip or merge two sentences unless the user explicitly asks.
 - On each answer page write exactly **3 natural rewrites** in the same handwritten font, each followed by nothing else, with pink bullet dots. Do not use numbers if the template shows bullets.
-- The rewrites must read like a strong DSE student wrote them — natural collocations, varied syntax, not mechanical word-by-word synonym swapping or "AI translation" style.
+- Generate **4–5 candidate rewrites** first, then filter through **Gate W** (`references/quality-gates.md`). Keep exactly 3 that pass every gate; if fewer than 3 pass, generate more.
+- Each rewrite must be a **complete, grammatical sentence** that preserves meaning, stance, evidence, modality, hedging, cause/effect, tense/person/number and the sentence's rhetorical job. **No new reasons, examples, claims or evaluations.**
+- The rewrites must read like a strong DSE student wrote them — natural collocations, varied syntax, not mechanical word-by-word synonym swapping or "AI translation" style. The three answers should use genuinely different syntactic routes where natural (fronting, voice, clause structure, participle, cleft), not just synonyms or the same opener three times.
 - Use the target replacements from the notes naturally, but do not force all of them into one sentence.
+- Audit the final rewrites in a **separate reviewer pass** using `references/reviewer-prompt.md` (or a sub-agent if your harness supports one). Do not let the generating pass mark its own homework.
 
 ### Content & Organisation (2 pages per paragraph)
 
@@ -120,6 +130,18 @@ If the user supplied their own paragraph analysis (段旨 / 分论点 / 例子 /
 
 Use the markup in `assets/layout-reference.html` (`thesis-card`, `co-flow`, `sm-wrap`, `sm-branch`, `co-table`, `kw-grid`, `tpl`, etc.) and `assets/notes.css`.
 
+## Mandatory quality gates
+
+Every final replacement candidate and every model rewrite must pass the gates in `references/quality-gates.md`. The default workflow is **overgenerate → test → filter → independent review**, not "write the first two synonyms". Key rules:
+
+- Gate R (replacements): meaning, form/frame, collocation, register/DSE tone, level/utility, drop-in/read-aloud, set quality.
+- Gate W (rewrites): fidelity, target use, grammar/idiom, register, rhetorical job, genuine rewriting, no inflation, Chinese check.
+- A candidate that needs other words changed beyond normal inflection **fails**; the visual format has no place for a "almost fits" replacement.
+- If fewer than 2 replacements or fewer than 3 rewrites pass, generate more. Do not pad with a failing item.
+- Perform a separate reviewer pass (`references/reviewer-prompt.md`); never let the generating pass mark its own homework.
+
+This is slower than writing synonyms directly, and it is required. The student-visible PDF stays clean; keep any QA count internally.
+
 ## Visual rules (non-negotiable)
 
 Follow `references/design-system.md` and `assets/notes.css` exactly:
@@ -136,19 +158,21 @@ Follow `references/design-system.md` and `assets/notes.css` exactly:
 1. **Ask the watermark question** (Step 0) and wait for the answer. Run `scripts/make_watermark.py`.
 2. **Normalise the essay** — extract paragraphs, sentences, title; confirm paragraph numbering.
 3. **Align the replacement list** to exact spans in each paragraph; resolve inflections, keep/split instructions and duplicates.
-4. **Generate replacements + Chinese glosses** for every item.
+4. **Generate replacements + Chinese glosses** for every item — overgenerate 4–6 candidates, apply **Gate R**, keep 2–3 that pass; never pad with a failing synonym.
 5. **Generate Content & Organisation** (2 pages per paragraph) — use the user's analysis if provided, else derive it.
-6. **Generate 3 natural model rewrites for every sentence.**
-7. **Build one HTML file** containing all pages in order, with continuous page numbers. Link `assets/notes.css` and use `assets/layout-reference.html` as the skeleton. Do not include the watermark as HTML text; it comes from `paper_current.jpg`.
-8. **Render** with `python scripts/render_pdf.py notes.html notes.pdf`. Check the PDF visually for clipping, page numbering, labels, fonts.
-9. **QA:**
+6. **Generate model rewrites** — 4–5 candidates per sentence, apply **Gate W**, keep exactly 3.
+7. **Independent reviewer pass** — use `references/reviewer-prompt.md` with a separate agent if possible, or a fresh pass; replace any rejected candidate/rewrite and keep a short internal QA count.
+8. **Build one HTML file** containing all pages in order, with continuous page numbers. Link `assets/notes.css` and use `assets/layout-reference.html` as the skeleton. Do not include the watermark as HTML text; it comes from `paper_current.jpg`.
+9. **Render** with `python scripts/render_pdf.py notes.html notes.pdf`. Check the PDF visually for clipping, page numbering, labels, fonts.
+10. **QA:**
    - every replacement-list line mapped exactly once (or explicitly flagged);
-   - every sentence has 2 pages and exactly 3 model rewrites;
+   - every replacement item has 2–3 candidates that passed Gate R;
+   - every sentence has 2 pages and exactly 3 model rewrites that passed Gate W;
    - no notes/cell is cut off; overflow pages are 3-column;
    - page numbers are continuous and page 01 is the question page if provided;
    - watermark present on every page, including page 01;
    - headings use the right paragraph number (`Paragraph N`), not `Paragraph 1` everywhere.
-10. Deliver the PDF (and the editable HTML source). Keep output filenames descriptive, e.g. `Paragraph1_Intro_Full.pdf`, `AI_in_Education_Full_Notes_5_Paragraphs_WM.pdf`.
+11. Deliver the PDF (and the editable HTML source). Keep output filenames descriptive, e.g. `Paragraph1_Intro_Full.pdf`, `AI_in_Education_Full_Notes_5_Paragraphs_WM.pdf`.
 
 ## Repository map
 
@@ -161,5 +185,7 @@ Follow `references/design-system.md` and `assets/notes.css` exactly:
 - `references/design-system.md` — tokens, typography, component classes.
 - `references/input-format.md` — how to express the replacement list.
 - `references/page-structure.md` — page order and splitting rules.
+- `references/quality-gates.md` — mandatory Gate R (replacements) and Gate W (sentence rewrites), with worked examples.
+- `references/reviewer-prompt.md` — independent reviewer / sub-agent prompt for the QA pass.
 - `examples/sample-input.md` — a worked input example.
 - `config.json` — default watermark name (`ManYan Zhang`) and prompt settings.
