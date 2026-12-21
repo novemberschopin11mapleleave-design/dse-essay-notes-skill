@@ -29,6 +29,33 @@ Simply dumping 50 PDFs into the prompt will not help, and uncritically copying t
 | Your own marked essays and corrections | Your actual recurring weaknesses | Use to personalise, not to lower standards |
 | Tutoring-school notes/handouts | DSE-specific tips, vocabulary and frames | Must be verified; may contain errors, outdated style or over-memorised templates |
 
+## How to hand it over
+
+**Simplest option:** create a folder on your computer, e.g. `DSE_References/`, put the files inside, and give me the folder path (or upload a zip). I will extract the text and build the private index.
+
+Suggested folder layout:
+
+```text
+DSE_References/
+├── hkeaa/              # DSE sample papers, sample scripts, level descriptors
+├── model-essays/       # DSE-level model essays / writing guides
+├── grammar-books/      # grammar, usage, learner dictionaries
+├── collocations/       # collocation books, vocabulary lists
+├── tutor-notes/        # tutoring-school notes/handouts
+├── marked-essays/      # your own marked essays / corrected versions
+└── manifest.md         # optional: title, type, year, DSE-specific?, trust note
+```
+
+You do not need to fill a formal manifesto. A one-line note per source is enough:
+
+```text
+hkeaa/2026-sample-paper2.pdf — HKEAA Paper 2 sample paper, official, high trust
+tutor-notes/xxx.pdf — tutoring-school writing notes, DSE-oriented, verify sample claims
+grammar-books/xxx.pdf — advanced grammar reference, not DSE-specific
+```
+
+If you prefer, just say in chat what each file is and how much you trust it, and I will tag it. For PDFs, text-based PDFs are easier to extract than scans; scanned PDFs/images are still usable but OCR errors are possible. When the library is built, I will give you an `INDEX.md` listing every source and its tags. The originals and extracted text stay local/private; only distilled rules or short permitted examples go into the public repo.
+
 ## What to extract
 
 For each source, extract **small usable units**, not whole chapters:

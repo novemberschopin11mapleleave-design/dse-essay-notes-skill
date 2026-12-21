@@ -52,6 +52,7 @@ If the user supplies the original question (English + Chinese, or an original PD
 - Prefer plain text, then PDF, then a clean black-on-white image. Do **not** rely on highlighter-marked screenshots.
 - The user normally provides paragraphs and the title already separated. Keep their wording, title, paragraph order, capitalisation, punctuation, dashes and quotation marks exactly.
 - Split each paragraph into complete sentences and number them. Keep a sentence's internal punctuation intact (dashes, semicolons, dashes inside quotes).
+- **Voice profile:** before generating anything, note the writer's own register and style — formality level, average sentence length, how abstract/concrete the vocabulary is, punctuation habits, use of first person, how hedged or assertive the stance is. The user is the teacher who wrote this model essay. Replacements and rewrites must sound like **the same writer**, not a generic DSE student or a more ornate AI. Do not make the essay more literary, more American, more academic or more casual than it already is.
 
 ### B. The replacement list (a pointer, not a transcription)
 
@@ -144,8 +145,9 @@ Every final replacement candidate and every model rewrite must pass the gates in
 
 - Gate R (replacements): meaning, form/frame, collocation, register/DSE tone, level/utility, drop-in/read-aloud, set quality.
 - Gate W (rewrites): fidelity, target use, grammar/idiom, register, rhetorical job, genuine rewriting, no inflation, Chinese check.
-- A candidate that needs other words changed beyond normal inflection **fails**; the visual format has no place for a "almost fits" replacement.
+- A candidate that needs other words changed beyond normal inflection **fails**; the visual format has no place for an "almost fits" replacement.
 - If fewer than 2 replacements or fewer than 3 rewrites pass, generate more. Do not pad with a failing item.
+- Run the structured self-interrogation in `references/self-interrogation.md` (V1–V8 / W1–W8) before keeping a candidate. The key test is the **complete original sentence with only normal inflection**.
 - Perform a separate reviewer pass (`references/reviewer-prompt.md`); never let the generating pass mark its own homework.
 
 This is slower than writing synonyms directly, and it is required. The student-visible PDF stays clean; keep any QA count internally.
@@ -195,8 +197,11 @@ Follow `references/design-system.md` and `assets/notes.css` exactly:
 - `references/input-format.md` — how to express the replacement list.
 - `references/page-structure.md` — page order and splitting rules.
 - `references/quality-gates.md` — mandatory Gate R (replacements) and Gate W (sentence rewrites), with worked examples.
+- `references/self-interrogation.md` — structured V1–V8 / W1–W8 verification questions and worked dialogues.
 - `references/reviewer-prompt.md` — independent reviewer / sub-agent prompt for the QA pass.
 - `references/reference-library.md` — how to ingest and retrieve e-books/tutor notes safely.
 - `references/web-verification.md` — online corpora, dictionaries, grammar and paraphrase tools, with usage limits.
+- `references/related-skills.md` — reviewed writing/grammar skills from GitHub and what was borrowed from each.
 - `examples/sample-input.md` — a worked input example.
+- `examples/reference-manifest-template.md` — how to hand over e-books/tutor notes for the local reference library.
 - `config.json` — default watermark name (`ManYan Zhang`) and prompt settings.

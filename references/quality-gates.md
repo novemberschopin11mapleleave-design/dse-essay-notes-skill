@@ -43,6 +43,8 @@ Do **not** generate "the final two or three" in one shot. Do this instead:
 
 This mirrors the "generate candidates, then judge" approach used by ProLex / Swords; the point is that the generator's first idea is not evidence of quality.
 
+Before accepting a candidate, run the structured verification questions in `self-interrogation.md` (V1–V8 for replacements, W1–W8 for rewrites) and record the answers/evidence internally. "Asking yourself again" only works when each round asks a different concrete question and consults the full sentence/dictionary/corpus; repeating "is this good?" with no new evidence is not verification.
+
 ---
 
 ## Gate R — replacement words / collocations
@@ -54,7 +56,7 @@ For every candidate substitute, write out the **full original sentence** with th
 | **R1 · Meaning** | Does the candidate preserve the meaning, intensity, polarity and hedging of the original phrase **in this sentence**? Does the Chinese gloss still match? | It changes how strong/extreme the claim is; adds a claim; drops a claim; or changes a positive/negative stance. |
 | **R2 · Form / frame lock** | Does it have the same grammatical category and syntactic frame as the highlighted phrase? | It changes part of speech, transitivity, required preposition, complement, determiners, plural/singular form, or needs extra words to become grammatical. |
 | **R3 · Collocation** | Is the exact combination (verb + object, verb + preposition, adjective + noun, adverb + adjective) a normal English collocation? | It is "semantically thinkable" but not how a native/academic writer would actually say it. Check a dictionary or corpus (e.g. COCA/BNC/Cambridge Collocations/Oxford Collocations) when unsure. |
-| **R4 · Register / DSE tone** | Is it appropriate for a formal-neutral HKDSE argumentative essay? | It is slang, archaic, over-literary, legalistic, promotional, or an AI-cliché that does not fit the user's voice. |
+| **R4 · Register / DSE tone** | Is it appropriate for a formal-neutral HKDSE argumentative essay **and consistent with this writer's own register**? | It is slang, archaic, over-literary, legalistic, promotional, or an AI-cliché that does not fit the user's voice. |
 | **R5 · Level & utility** | Is it at least as precise/advanced as the original (ProLex principle) without becoming obscure? Is the pattern reusable? | It is an obscure C2 word that only works here; or a one-off context-specific phrase students cannot reuse. |
 | **R6 · Drop-in / read-aloud** | Does the full sentence sound natural when the candidate replaces the highlighted phrase, with only normal inflection? | It sounds like a thesaurus exercise; a reader would pause; or you had to add/remove/change other words. |
 | **R7 · Set quality** | Are the final 2–3 candidates genuinely usable and not near-duplicates? | Two candidates are the same word family with no useful difference; or one is only there to make the number 3. |
@@ -96,7 +98,7 @@ For each sentence, every rewrite must be a **complete, grammatical sentence** th
 | **W1 · Fidelity** | Are the claim, stance, examples, cause/effect, degree of certainty, hedging, tense, person and number preserved? | It adds/removes a reason, example or claim; strengthens/weakens the stance; changes "may/can/should" modality; or adds a new consequence. |
 | **W2 · Target use** | Does it use the relevant target replacement(s) from that sentence's notes naturally (not force every item into one sentence)? | The target word sounds bolted on, or the rewrite avoids the target entirely when the exercise is about that sentence. |
 | **W3 · Grammar / idiom** | Is it fully grammatical and idiomatic? | Agreement, articles, preposition, complement, punctuation, comma splice, dangling modifier, sentence fragment, parallel structure error. |
-| **W4 · Register / DSE tone** | Would it fit the same formal-neutral argumentative paragraph? | Slang, archaic/literary wording, overblown journalistic tone, forced "AI" wording, or a register shift. |
+| **W4 · Register / DSE tone** | Would it fit the same formal-neutral argumentative paragraph **and still sound like the same writer**? | Slang, archaic/literary wording, overblown journalistic tone, forced "AI" wording, or a register shift. |
 | **W5 · Rhetorical job** | Does it still do the same job (topic sentence, explanation, evidence, concession, rebuttal, conclusion)? | The rewrite turns an evidence sentence into an opinion, a concession into a rebuttal, etc. |
 | **W6 · Genuine rewriting** | Does it change structure/ emphasis/ information order in a natural way (not merely swapping synonyms)? Are the 3 answers genuinely different? | All 3 are the same skeleton with a synonym changed; or the same opener repeated three times. |
 | **W7 · No inflation / padding** | Is it approximately the same length? Does every added word carry the same content? | It adds vague evaluation ("revolutionizing education", "a game-changer"), or cuts an important qualifier. |

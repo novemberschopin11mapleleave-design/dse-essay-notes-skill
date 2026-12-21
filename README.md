@@ -46,7 +46,8 @@ Plain text, PDF, or a clean black-on-white image. The essay is the **source of t
 
 - paragraph breaks and title are supplied by you;
 - wording, punctuation, dashes and quotation marks are preserved;
-- sentences are split and numbered automatically.
+- sentences are split and numbered automatically;
+- the essay's voice is profiled first (formality, abstraction, hedging, sentence length) and replacements/rewrites must still sound like the same writer.
 
 ### 2. Your replacement list
 
@@ -93,6 +94,16 @@ Sources: [ProLex benchmark](https://arxiv.org/abs/2401.11356) · [HKEAA Writing 
 The central test is the **drop-in test**: put the candidate into the complete original sentence and read it aloud. If you need to add/remove words, change the preposition/pattern, or change the part of speech, it is not a replacement — it gets rejected. This is how **form** and **reuse** are protected: alternatives share the target's grammatical frame instead of being loose synonyms.
 
 Full rules, tables and worked examples: [`references/quality-gates.md`](references/quality-gates.md).
+
+### Structured self-interrogation
+
+The skill also runs a fixed self-questioning protocol, not a vague "is this good?" loop. It follows a Chain-of-Verification pattern: draft → plan verification questions → answer them independently → revise. For every replacement it asks V1–V8 (meaning, form, collocation, register, usability, full-sentence drop-in, falsification, set quality); for every rewrite it asks W1–W8 (fidelity, target use, grammar, register, rhetorical job, genuine rewriting, length/no inflation, falsification). The primary test is: **does the candidate make the complete original sentence sound natural when only inflection changes?**
+
+Research note: intrinsic self-correction without external feedback can be limited or even degrade performance, so the protocol pairs self-questioning with dictionaries/corpora and a separate reviewer pass. See [`references/self-interrogation.md`](references/self-interrogation.md).
+
+### Writing and grammar skills reviewed
+
+A curated list of DSE-specific and general writing/grammar skills found on GitHub — with what was borrowed from each and what was deliberately not imported — is in [`references/related-skills.md`](references/related-skills.md).
 
 ## Using your own e-books / tutoring notes
 
@@ -194,15 +205,18 @@ dse-essay-notes-skill/
 │   ├── input-format.md
 │   ├── page-structure.md
 │   ├── quality-gates.md
+│   ├── self-interrogation.md
 │   ├── reviewer-prompt.md
 │   ├── reference-library.md
-│   └── web-verification.md
+│   ├── web-verification.md
+│   └── related-skills.md
 ├── scripts/
 │   ├── make_watermark.py
 │   ├── render_pdf.py
 │   └── check_grammar.py
 └── examples/
-    └── sample-input.md
+    ├── sample-input.md
+    └── reference-manifest-template.md
 ```
 
 ## Install / use
