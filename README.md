@@ -20,9 +20,13 @@ Built for HKDSE English Paper 2 writing notes, but usable for any argumentative 
 |---|---|
 | ![Structure map](assets/previews/04-structure-map.jpg) | ![Comparison page](assets/previews/05-comparison.jpg) |
 
-| Sentence Rewriting · Practice | Sentence Rewriting · Model answers |
+| Sentence Rewriting · Practice (`Sentence Structure`) | Sentence Rewriting · Model Answers (`Syntax Breakdown`) |
 |---|---|
 | ![Worksheet](assets/previews/06-worksheet.jpg) | ![Model answers](assets/previews/07-model-answers.jpg) |
+
+| End-of-Pack Vocabulary Bank (`Writing + Paper 4 Speaking`) |
+|---|
+| ![Vocabulary bank](assets/previews/08-vocab-bank.jpg) |
 
 ## What it produces
 
