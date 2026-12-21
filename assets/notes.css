@@ -383,3 +383,70 @@ b,strong{font-weight:600;}
 .compact .alt{font-size:7.0pt;line-height:1.12;}
 .compact .nzh{font-size:6.3pt;line-height:1.2;}
 .compact .num{width:4.6mm;height:4.6mm;font-size:5.8pt;}
+
+
+/* ---------- v2 upgrades: syntax breakdown, model answer cards & Speaking-aware vocab bank ---------- */
+.col-right.ws-compact .note{margin:0 0 .85mm;}
+.col-right.ws-compact .nh{font-size:8.3pt;}
+.col-right.ws-compact .alt{font-size:7.1pt;line-height:1.14;}
+.col-right.ws-compact .nzh{font-size:6.4pt;line-height:1.24;}
+.col-right.ws-compact .num{width:4.7mm;height:4.7mm;font-size:5.9pt;}
+.ov3-col .note{margin:0 0 5.4mm;}
+.sm-move{font-family:'LXGW',serif;font-size:6.65pt;color:var(--peach);margin-top:.45mm;line-height:1.36;}
+.tpl-note{font-family:'LXGW',serif;font-size:6.85pt;color:var(--ink-faint);margin:2.2mm 0 0;padding-left:3mm;border-left:1.5px dashed rgba(240,194,167,.48);line-height:1.48;}
+.tpl-note b{color:var(--peach);font-weight:400;}
+.tpl-note code{font-family:'Caveat',cursive;font-size:8.6pt;color:var(--pink);}
+
+.sstruct{margin-top:3.8mm;padding:3mm 4.4mm 3.3mm;border:1px dashed rgba(243,174,203,.42);border-radius:5px 2px 7px 3px;background:rgba(52,48,54,.44);transform:rotate(-.06deg);}
+.sstruct-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.8mm;}
+.sstruct-title{font-family:'Caveat',cursive;font-size:12.6pt;color:var(--ink-strong);font-weight:500;}
+.sstruct-title span{color:var(--pink);}
+.sstruct-sub{font-family:'LXGW',serif;font-size:6.8pt;color:var(--ink-faint);}
+.ss-flow{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:.7mm;margin:0 0 2.2mm;}
+.ss-chip{display:inline-flex;flex-direction:column;padding:.55mm 1.35mm;border:1px solid rgba(243,174,203,.32);border-radius:3px 6px 3px 5px;background:rgba(243,174,203,.06);min-width:0;}
+.ss-chip .role{font-family:'LXGW',serif;font-size:5.8pt;color:var(--pink);line-height:1.18;white-space:nowrap;}
+.ss-chip .seg{font-family:'Caveat',cursive;font-size:8pt;color:var(--ink-strong);line-height:1.15;}
+.ss-arrow{font-family:'Caveat',cursive;font-size:8.8pt;color:var(--pink);flex:0 0 auto;}
+.ss-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:4mm;border-top:1px dotted rgba(217,203,241,.22);padding-top:1.8mm;}
+.ss-col-label{font-family:'Caveat',cursive;font-size:8.4pt;letter-spacing:.08em;color:var(--peach);text-transform:uppercase;margin:0 0 .8mm;}
+.ss-points{margin:0;padding:0;list-style:none;}
+.ss-points li{font-family:'LXGW',serif;font-size:7pt;line-height:1.44;color:var(--ink-dim);margin:0 0 .95mm;padding-left:3.2mm;position:relative;}
+.ss-points li::before{content:"✦";position:absolute;left:0;top:.1mm;color:var(--pink);font-size:6pt;}
+.ss-points li b{color:var(--ink-strong);font-weight:400;}
+.ss-points li code{font-family:'Caveat',cursive;font-size:8.4pt;color:var(--pink);background:none;padding:0;}
+
+.ma-card{margin:0 0 4.8mm;padding:3.2mm 4.4mm 3.4mm;border:1px solid rgba(217,203,241,.18);border-left:2.5px solid var(--pink);border-radius:3px 8px 4px 6px;background:rgba(52,48,54,.44);break-inside:avoid;}
+.ma-card:nth-of-type(even){border-left-color:var(--lilac);}
+.ma-badge{display:inline-block;font-family:'LXGW',serif;font-size:6.7pt;color:var(--pink);border:1px solid rgba(243,174,203,.42);border-radius:3px;padding:.25mm 1.8mm;margin-bottom:1.3mm;background:rgba(243,174,203,.06);}
+.ma-card .ans{font-size:11.2pt;line-height:1.4;margin:0 0 1.8mm;}
+.ma-break{border-top:1px dotted rgba(217,203,241,.24);padding-top:1.5mm;margin-left:4.5mm;}
+.ma-skel{font-family:'LXGW',serif;font-size:7.1pt;line-height:1.46;color:var(--ink-dim);margin:0 0 .7mm;}
+.ma-skel b{color:var(--peach);font-weight:400;}
+.ma-skel code{font-family:'Caveat',cursive;font-size:8.7pt;color:var(--ink-strong);}
+.ma-why{font-family:'LXGW',serif;font-size:7pt;line-height:1.44;color:var(--ink-faint);margin:0;}
+.ma-why b{color:var(--pink);font-weight:400;}
+
+.vb-legend{display:flex;flex-wrap:wrap;align-items:center;gap:1.5mm 4.5mm;margin:0 0 3.2mm;padding:1.8mm 3.2mm;border:1px dashed rgba(217,203,241,.24);border-radius:4px;background:rgba(52,48,54,.36);font-family:'LXGW',serif;font-size:6.95pt;color:var(--ink-dim);}
+.vb-legend span{display:inline-flex;align-items:center;gap:1mm;}
+.vb-legend .core{color:var(--pink);}
+.vb-legend .ext{color:var(--peach);}
+.vb-cat{margin:0 0 4.6mm;padding:3mm 4.2mm 3.4mm;border:1px solid rgba(217,203,241,.18);border-left:2.5px solid var(--pink);border-radius:3px 8px 4px 6px;background:rgba(52,48,54,.44);break-inside:avoid;}
+.vb-cat:nth-of-type(even){border-left-color:var(--lilac);}
+.vb-cat-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px dashed rgba(243,174,203,.32);padding-bottom:1.1mm;margin-bottom:2.2mm;}
+.vb-cat-title{font-family:'Caveat',cursive;font-size:13.4pt;color:var(--ink-strong);font-weight:600;line-height:1.1;}
+.vb-cat-title span{color:var(--pink);margin-right:1.4mm;}
+.vb-cat-zh{font-family:'LXGW',serif;font-size:7.6pt;color:var(--peach);}
+.vb-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.9mm 5.8mm;align-items:start;}
+.vb-item{display:flex;align-items:flex-start;gap:1.4mm;line-height:1.24;}
+.vb-dot{flex:0 0 auto;font-size:6.2pt;color:var(--pink);margin-top:1mm;}
+.vb-dot.ext{color:var(--peach);font-size:6.8pt;margin-top:.8mm;}
+.vb-body{flex:1 1 auto;min-width:0;}
+.vb-txt{font-family:'Caveat',cursive;font-size:9.2pt;color:var(--ink-strong);line-height:1.24;}
+.vb-txt .en-hl{background:linear-gradient(100deg,rgba(243,174,203,0) 0%,rgba(243,174,203,.20) 2%,rgba(243,174,203,.20) 98%,rgba(243,174,203,0) 100%);padding:0 1.5px;border-radius:2px;}
+.vb-txt .zh-m{font-family:'LXGW',serif;font-size:6.75pt;color:var(--ink-dim);margin-left:1.3mm;}
+.w-only{display:inline-block;font-family:'LXGW',serif;font-size:5.7pt;color:var(--lilac);border:1px solid rgba(189,167,230,.46);border-radius:2px;padding:0 1mm;margin-left:1.2mm;vertical-align:.3px;line-height:1.25;}
+.spk-box{margin-top:.85mm;padding:.55mm 1.8mm;border-left:1.6px solid rgba(189,167,230,.62);border-radius:0 3px 3px 0;background:rgba(189,167,230,.085);line-height:1.22;}
+.spk-tag{font-family:'LXGW',serif;font-size:5.9pt;color:var(--lilac);margin-right:1.1mm;}
+.spk-en{font-family:'Caveat',cursive;font-size:8.3pt;color:#e6dcf7;}
+.vb-tip{font-family:'LXGW',serif;font-size:7pt;color:var(--ink-faint);margin-top:2.2mm;padding-left:3.2mm;border-left:1.5px dashed rgba(240,194,167,.48);line-height:1.5;}
+.vb-tip b{color:var(--peach);font-weight:400;}

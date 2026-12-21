@@ -3,9 +3,10 @@
 Turn **your own essay** + a **per-paragraph list of words to replace** into a complete handwritten-style study-notes PDF:
 
 - replacement-word notes with 2–3 contextual alternatives and Chinese meanings;
-- two pages of **Content & Organisation** analysis per paragraph;
-- **Sentence Rewriting** worksheets — every sentence gets a practice page and three natural model rewrites;
-- a configurable **“ManYan Zhang” signature watermark** baked into every page.
+- two pages of role-specific **Structure Map** (`content · organisation`) analysis per paragraph, with Cohesion lines, prompt alignment / contrast / closed-loop tables, and exam-safe writing frames;
+- **Sentence Rewriting** (`language`) worksheets — every sentence gets a practice page (with 3 writing lines per rewrite + bottom **Sentence Structure · 句法拆解** card) and 3 natural model rewrites (each with syntactic route badge & skeleton breakdown);
+- an end-of-pack **Vocabulary Bank** grouped by Content themes with **Writing + HKDSE Paper 4 Speaking** register tags (`偏书面` + `↳ Speaking:` natural spoken alternatives);
+- a unified **`Points to note`** right-hand pink header and configurable **“ManYan Zhang” signature watermark** baked into every page.
 
 Built for HKDSE English Paper 2 writing notes, but usable for any argumentative essay.
 
@@ -223,7 +224,8 @@ dse-essay-notes-skill/
 ├── scripts/
 │   ├── make_watermark.py
 │   ├── render_pdf.py
-│   └── check_grammar.py
+│   ├── check_grammar.py
+│   └── qa_lint.py
 └── examples/
     ├── sample-input.md
     ├── reference-manifest-template.md

@@ -9,17 +9,21 @@ Build a complete, print-ready A4 notes pack from the user's own essay and their 
 
 ## Output structure
 
-One A4 PDF with continuous circled page numbers.
+One A4 PDF with continuous circled page numbers. Right-hand pink header (`.eh-right`) is unified as **`Points to note`** on every page; left-hand headers carry the page title plus HKDSE rubric dimension (`content · organisation` or `language`).
 
 - **Page 01 (optional):** the original QUESTION page (English question + Chinese translation), if the user supplies the question.
 - **For each paragraph, in essay order:**
-  1. **Replacement-word notes** — original paragraph on the left (replaceable phrases highlighted in pink, superscript numbers), Chinese translation below, and **Points to note** in the right column. If the right column overflows, continue on three-column pages.
-  2. **Content & Organisation — exactly 2 pages**
-     - Page 1: structure map — thesis/topic sentence card at the top, structure-flow chips, logic chain, 段旨 (main idea) card on the left, and branches on the right (background / sub-argument(s) / turn / conclusion) with evidence and sentence numbers.
-     - Page 2: comparison table + Key expressions (English + Chinese, two columns) + Writing frames.
-  3. **Sentence Rewriting** — every sentence of the paragraph gets 2 pages:
-     - Practice page: original sentence (highlighted + superscripts), Chinese translation at the **same size** as the sentence, `Rewrite 1` and `Rewrite 2` dotted lines in the **left column only**; right column is the **Points to note** for the replaceable phrases in that sentence.
-     - Model answers page: separate page, heading `Model answers`, **three natural rewrites** of the sentence, pink bullet dots. Do not repeat the practice page.
+  1. **Replacement-word notes (`Sample Essay` / `Sample Essay continued`)** — original paragraph on the left (replaceable phrases highlighted in pink, superscript numbers), Chinese translation below, and **Points to note** in the right column. If the right column overflows, continue on three-column `.ov3` pages reading **top-to-bottom per column** (`.ov3-col`, max ~15 items per page).
+  2. **Content & Organisation (`Structure Map` / `Structure Map continued` + `<small>content · organisation</small>`) — exactly 2 pages**
+     - Page 1: thesis/topic/pivot/restated-stance card at the top, single-row structure-flow chips, a **Cohesion** line explaining how linkers glue sentences together, 段旨 (main idea) card on the left, and 4 branches on the right with exam takeaways. Do **not** prefix `Paragraph N` on the Structure Map header since each map immediately follows its paragraph.
+     - Page 2: role-specific comparison table (Intro: `Prompt Alignment`; Body: `Contrast & Evidence` / `HK Reality vs. AI`; Concession: `Risks vs. Solutions` 1-to-1 closed loop; Conclusion: `Echo & Elevation`), **10–12 cross-topic reusable Key Expressions** grouped by rhetorical function (never dump the full notes list again), **Exam-Safe Writing Frames** (pre-audited for zero dangling participles / loose `that`-clauses), and a short exam-pitfalls note.
+  3. **Sentence Rewriting (`Sentence Rewriting` / `Sentence Rewriting · Model Answers` + `<small>language · S{M}</small>`) — 2 pages per sentence:**
+     - Practice page: original sentence (highlighted + superscripts), Chinese translation at the **same size** as the sentence, `Rewrite 1` and `Rewrite 2` (**3 dotted lines each**) in the left column; right column is the **Points to note** for that sentence's items (use `.ws-compact` when ≥ 6 items); full-width **`Sentence Structure · 句法拆解`** card at the bottom (single-row skeleton chips + `Grammar Highlights` + `Rewrite Angles`).
+     - Model answers page: heading `Sentence Rewriting · Model Answers`, **3 genuinely distinct `.ma-card` rewrites**, each with a syntactic route badge (`路线 1/2/3`), pink bullet rewrite, `句法骨架`, and `改写亮点`.
+- **End-of-pack Vocabulary Bank (`Vocabulary Bank` / `Vocabulary Bank continued` + `<small>{Topic} · by content</small>`) — 2–3 pages:**
+  - Grouped by 6 **Content** themes for the essay's topic (usable across all related writing genres — argumentative essays, articles, speeches, letters — and **HKDSE Paper 4 Speaking**).
+  - Two layers per category: `●` **100% coverage of the essay's topic collocations** + `✦` **high-frequency same-topic expansions**.
+  - **Writing vs. Speaking register tags:** tag overly formal written-only expressions with `偏书面` and attach a nested lilac micro-box (`↳ Speaking: ...`) with a natural HKDSE Paper 4 spoken equivalent; untagged expressions work naturally for both Writing and Speaking.
 - All pages, including page 01 if present, carry the confirmed watermark.
 
 ## Step 0 — confirm the watermark first
@@ -152,16 +156,17 @@ Every final replacement candidate and every model rewrite must pass the gates in
 
 This is slower than writing synonyms directly, and it is required. The student-visible PDF stays clean; keep any QA count internally.
 
-## Visual rules (non-negotiable)
+## Visual & editorial rules (non-negotiable)
 
 Follow `references/design-system.md` and `assets/notes.css` exactly:
 
 - A4, dark paper texture (`paper_current.jpg`), **Caveat** for English and **LXGW WenKai Light** for Chinese; the watermark signature uses **Great Vibes**.
 - Pink/rose highlighter `#f3aecb` as a soft gradient, not flat yellow.
-- Headers: Caveat `17pt`, pink right title (`Points to note` / `Model answers` / `Structure Map`), hand-drawn rule underneath.
+- **Unified headers:** Caveat `17pt`; right title unified as pink **`Points to note`** on every page; left title + `<small>` rubric tag (`content · organisation` on Structure Map pages; `language · S{M}` on Sentence Rewriting pages; `{Topic} · by content` on Vocabulary Bank pages), hand-drawn rule underneath.
+- **Spelling consistency & zero meta-traces:** lock **100% American English OR 100% British English** across the entire pack (matching the source essay; never mix). Never leave AI/editing/comparison meta-comments (such as "对比原稿", "原初稿", "新增闭环") in student-facing PDFs — every note must read cleanly in the teacher's own authoritative voice.
 - Body essay `.en` 9.85pt; notes head `.nh` 9pt with pink highlight; alternatives `.alt` 7.65pt; Chinese `.nzh` 6.8pt; circled note numbers `.num` 5.2mm; circled page number `.pagenum` 9mm bottom-right.
-- Page order, labels and punctuation exactly as in the template. Remove anything not asked for (`What this sentence does`, `Answers may vary`, `of 12`, etc.).
-- Notes columns: use `.col-right` for the first page; when items overflow, use three-column `.ov3` pages. On sentence practice pages, use `.col-right.compact` when the sentence has more than 7 items. Always check the rendered PDF for clipping and adjust splits.
+- Notes columns: use `.col-right` for the first page; when items overflow, use three-column `.ov3` pages with `.ov3-col` wrappers reading top-to-bottom. On sentence practice pages, use `.col-right.ws-compact` when the sentence has ≥ 6 items so the bottom `.sstruct` card never clips.
+- Always run `python scripts/qa_lint.py notes.html --spelling us` (or `--spelling uk`) before rendering, and inspect the rendered PDF visually for clipping, page numbering, labels, and fonts.
 
 ## Workflow
 
@@ -193,6 +198,7 @@ Follow `references/design-system.md` and `assets/notes.css` exactly:
 - `scripts/make_watermark.py` — generates the signature and bakes it into `paper_current.jpg`.
 - `scripts/render_pdf.py` — Chrome/Edge headless HTML→PDF.
 - `scripts/check_grammar.py` — optional LanguageTool check for short sentences.
+- `scripts/qa_lint.py` — automated pre-render linter for US/UK spelling consistency, informal/slang blacklist, meta-leak words, and continuous page numbers.
 - `references/design-system.md` — tokens, typography, component classes.
 - `references/input-format.md` — how to express the replacement list.
 - `references/page-structure.md` — page order and splitting rules.

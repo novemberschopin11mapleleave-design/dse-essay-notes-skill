@@ -55,8 +55,9 @@ Font sizes used by the template:
 - Overflow: `.ov3` 3-column grid; compact mode `.col-right.compact` for dense sentence worksheets (> 7 notes).
 - Content map: `.thesis-card`, `.chunk-tag`, `.co-flow`/`.co-step`/`.co-arrow`, `.pnote`/`.pn-label`, `.sm-wrap`/`.sm-spine`/`.sm-main`/`.sm-branch`/`.sm-tag`/`.sm-title`/`.sm-e`/`.sm-zh`.
 - Comparison page: `.sec-title` (hand-underlined section title with pink `.pen`), `.co-table`, `.kw-grid`/`.kw-col`/`.kw-head`/`.kw-line` (block flow), `.tpl` (✦ bullets).
-- Worksheet: `.ws-sentence`, `.ws-trans`, `.rewrites`/`.rw-label`/`.wline`, `.model-list`/`.ans`/`.dot`/`.txt`.
-- Labels inside document: `TOPIC SENTENCE · S1`, `THESIS STATEMENT · S4`, `CONCESSION · S1`, `THESIS · S1`, `Points to note`, `Model answers`, `Structure Map`.
+- Worksheet: `.ws-sentence`, `.ws-trans`, `.rewrites`/`.rw-label`/`.wline` (3 lines per rewrite), `.col-right.ws-compact` (≥ 6 notes), `.sstruct`/`.ss-flow`/`.ss-chip`/`.ss-grid` (sentence syntax breakdown), `.model-list`/`.ma-card`/`.ma-badge`/`.ans`/`.ma-break`.
+- Vocabulary Bank: `.vb-legend`, `.vb-cat`/`.vb-cat-head`/`.vb-cols`/`.vb-item`, `.w-only` (`偏书面` badge), `.spk-box` (`↳ Speaking:` nested lilac micro-box), `.vb-tip`.
+- Unified right header: **`Points to note`** on every page. Left `<small>` rubric tags: `content · organisation` (Structure Map), `language · S{M}` (Sentence Rewriting), `{Topic} · by content` (Vocabulary Bank).
 
 ## Watermark
 
