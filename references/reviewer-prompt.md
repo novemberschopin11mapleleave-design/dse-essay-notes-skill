@@ -1,6 +1,6 @@
 # Independent Reviewer Prompt
 
-Use this as a fresh pass (a separate agent if available) after generating replacement candidates and model rewrites. The reviewer **judges and flags**; it does not invent extra content or inflate the student's claims.
+Use this as a fresh pass (a separate agent or a different LLM if available) after generating replacement candidates and model rewrites. Give the reviewer only the source text, candidates/rewrites and the gates — not the generator's reasoning or preferred options. The reviewer **judges and flags**; it does not invent extra content or inflate the student's claims.
 
 ---
 

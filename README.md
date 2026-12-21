@@ -101,6 +101,15 @@ The skill also runs a fixed self-questioning protocol, not a vague "is this good
 
 Research note: intrinsic self-correction without external feedback can be limited or even degrade performance, so the protocol pairs self-questioning with dictionaries/corpora and a separate reviewer pass. See [`references/self-interrogation.md`](references/self-interrogation.md).
 
+### Using another LLM as independent reviewer
+
+If your environment exposes other models (GPT, Gemini, Claude, etc.), they can serve as **blind second reviewers**, not final authorities. Use `references/reviewer-prompt.md` with a review packet; require gate-by-gate PASS/FAIL and a full-sentence drop-in test. A hard failure from any reviewer means reject/repair; if reviewers disagree, resolve with dictionary/corpus evidence (or a third reviewer). Never let a reviewer rewrite the whole essay or add new claims.
+
+- In this DSH session, `list_subagent_models` currently shows only the DeepSeek provider. To call GPT/Gemini/Claude directly, those providers must be configured first.
+- GitHub Copilot Chat (free plan model availability/quota may change) can be used manually as one reviewer by pasting a packet. It is not automatically an API for another agent unless exposed.
+- Details and privacy/adjudication rules: [`references/multi-model-review.md`](references/multi-model-review.md).
+- Portable packet: [`examples/review-packet-template.md`](examples/review-packet-template.md).
+
 ### Writing and grammar skills reviewed
 
 A curated list of DSE-specific and general writing/grammar skills found on GitHub — with what was borrowed from each and what was deliberately not imported — is in [`references/related-skills.md`](references/related-skills.md).
@@ -207,6 +216,7 @@ dse-essay-notes-skill/
 │   ├── quality-gates.md
 │   ├── self-interrogation.md
 │   ├── reviewer-prompt.md
+│   ├── multi-model-review.md
 │   ├── reference-library.md
 │   ├── web-verification.md
 │   └── related-skills.md
@@ -216,7 +226,8 @@ dse-essay-notes-skill/
 │   └── check_grammar.py
 └── examples/
     ├── sample-input.md
-    └── reference-manifest-template.md
+    ├── reference-manifest-template.md
+    └── review-packet-template.md
 ```
 
 ## Install / use

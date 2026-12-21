@@ -148,7 +148,7 @@ Every final replacement candidate and every model rewrite must pass the gates in
 - A candidate that needs other words changed beyond normal inflection **fails**; the visual format has no place for an "almost fits" replacement.
 - If fewer than 2 replacements or fewer than 3 rewrites pass, generate more. Do not pad with a failing item.
 - Run the structured self-interrogation in `references/self-interrogation.md` (V1–V8 / W1–W8) before keeping a candidate. The key test is the **complete original sentence with only normal inflection**.
-- Perform a separate reviewer pass (`references/reviewer-prompt.md`); never let the generating pass mark its own homework.
+- Perform a separate reviewer pass (`references/reviewer-prompt.md`); never let the generating pass mark its own homework. If your harness exposes another LLM provider (GPT/Gemini/Claude/etc.), use a different model as an independent blind reviewer (`references/multi-model-review.md`).
 
 This is slower than writing synonyms directly, and it is required. The student-visible PDF stays clean; keep any QA count internally.
 
@@ -171,7 +171,7 @@ Follow `references/design-system.md` and `assets/notes.css` exactly:
 4. **Generate replacements + Chinese glosses** for every item — overgenerate 4–6 candidates, apply **Gate R**, keep 2–3 that pass; never pad with a failing synonym.
 5. **Generate Content & Organisation** (2 pages per paragraph) — use the user's analysis if provided, else derive it.
 6. **Generate model rewrites** — 4–5 candidates per sentence, apply **Gate W**, keep exactly 3.
-7. **Independent reviewer pass** — use `references/reviewer-prompt.md` with a separate agent if possible, or a fresh pass; replace any rejected candidate/rewrite and keep a short internal QA count.
+7. **Independent reviewer pass** — use `references/reviewer-prompt.md` with another LLM if available (see `references/multi-model-review.md`), a separate agent, or a fresh pass; replace any rejected candidate/rewrite and keep a short internal QA count.
 8. **Build one HTML file** containing all pages in order, with continuous page numbers. Link `assets/notes.css` and use `assets/layout-reference.html` as the skeleton. Do not include the watermark as HTML text; it comes from `paper_current.jpg`.
 9. **Render** with `python scripts/render_pdf.py notes.html notes.pdf`. Check the PDF visually for clipping, page numbering, labels, fonts.
 10. **QA:**
@@ -199,9 +199,11 @@ Follow `references/design-system.md` and `assets/notes.css` exactly:
 - `references/quality-gates.md` — mandatory Gate R (replacements) and Gate W (sentence rewrites), with worked examples.
 - `references/self-interrogation.md` — structured V1–V8 / W1–W8 verification questions and worked dialogues.
 - `references/reviewer-prompt.md` — independent reviewer / sub-agent prompt for the QA pass.
+- `references/multi-model-review.md` — optional GPT/Gemini/Claude/Copilot blind review setup and adjudication rules.
 - `references/reference-library.md` — how to ingest and retrieve e-books/tutor notes safely.
 - `references/web-verification.md` — online corpora, dictionaries, grammar and paraphrase tools, with usage limits.
 - `references/related-skills.md` — reviewed writing/grammar skills from GitHub and what was borrowed from each.
 - `examples/sample-input.md` — a worked input example.
 - `examples/reference-manifest-template.md` — how to hand over e-books/tutor notes for the local reference library.
+- `examples/review-packet-template.md` — portable blind-review packet for another LLM.
 - `config.json` — default watermark name (`ManYan Zhang`) and prompt settings.
